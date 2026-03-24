@@ -11,13 +11,22 @@ app.get('/teste', (req, res) => {
 });
 
 app.post('/login', (req, res) => {
-    const pacoteQueChegou = req.body;
-    console.log(pacoteQueChegou);
+    const { cpf, dataNasc, tel } = req.body;
 
-    res.status(200).json({
-        mensagem: "A rota de login tá viva!",
-        dadosRecebidos: pacoteQueChegou
-    })
+    console.log(`Tentativa de login recebida para o CPF: ${cpf}`);
+
+    if (cpf === "12345678900" && dataNasc === "10-05-1999" && tel === "99") {
+        return res.status(200).json({
+            autenticado: true,
+            mensagem: "Acesso liberado! Bem-vindo ao NotificaPag."
+        });
+    } else {
+        return res.status(401).json({
+            autenticado: false,
+            mensagem: "Dados não conferem. Verifique as informações."
+        })
+    }
+
 });
 
 app.listen(3000, () => {
