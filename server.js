@@ -29,6 +29,22 @@ app.post('/login', (req, res) => {
 
 });
 
+app.get('/parcelas/:cpf', (req, res) => {
+    const cpfRequisitado = req.params.cpf;
+    console.log(`Buscando parcelas para CPF: ${cpfRequisitado}`);
+
+    const bancoDeDados = require('../notificapag-db-mock/banco.json');
+
+    const cliente = bancoDeDados.clientes.find(c => c.cpf === cpfRequisitado);
+    if (cliente) {
+        return res.status(200).json(cliente.parcelas);
+    } else {
+        return res.status(404).json({
+            erro: "Cliente não encontrado no sistema da empresa."
+        });
+    }
+});
+
 app.listen(3000, () => {
     console.log("Servidor rodando na porta 3000!");
 });
