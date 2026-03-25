@@ -35,9 +35,12 @@ app.get('/parcelas/:cpf', (req, res) => {
     const bancoDeDados = require('../notificapag-db-mock/banco.json');
 
     const cliente = bancoDeDados.clientes.find(c => c.cpf === cpfRequisitado);
-    
+
     if (cliente) {
-        return res.status(200).json(cliente.parcelas);
+        return res.status(200).json({
+            nome: cliente.nome,
+            parcelas: cliente.parcelas
+        });
     } else {
         return res.status(404).json({
             erro: "Cliente não encontrado no sistema da empresa."
