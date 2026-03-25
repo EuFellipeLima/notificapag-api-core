@@ -6,36 +6,36 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-app.get('/teste', (req, res) => {
-    res.send("API viva e respirando!")
-});
-
 app.post('/login', (req, res) => {
     const { cpf, dataNasc, tel } = req.body;
+    const bancoDeDados = require('../notificapag-db-mock/banco.json');
 
     console.log(`Tentativa de login recebida para o CPF: ${cpf}`);
 
-    if (cpf === "12345678900" && dataNasc === "10-05-1999" && tel === "99") {
+    const clienteEncontrado = bancoDeDados.clientes.find(c => c.cpf === cpf);
+
+    if (clienteEncontrado &&
+        clienteEncontrado.dataNasc === dataNasc &&
+        clienteEncontrado.tel === tel) {
+        
         return res.status(200).json({
             autenticado: true,
-            mensagem: "Acesso liberado! Bem-vindo ao NotificaPag."
+            mensagem: `Acesso liberado! Bem-vindo, ${clienteEncontrado.nome}!`
         });
     } else {
         return res.status(401).json({
             autenticado: false,
             mensagem: "Dados não conferem. Verifique as informações."
-        })
+        });
     }
-
 });
 
 app.get('/parcelas/:cpf', (req, res) => {
     const cpfRequisitado = req.params.cpf;
-    console.log(`Buscando parcelas para CPF: ${cpfRequisitado}`);
-
     const bancoDeDados = require('../notificapag-db-mock/banco.json');
 
     const cliente = bancoDeDados.clientes.find(c => c.cpf === cpfRequisitado);
+    
     if (cliente) {
         return res.status(200).json(cliente.parcelas);
     } else {
