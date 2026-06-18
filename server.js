@@ -8,8 +8,7 @@ app.use(express.json());
 
 app.post('/login', (req, res) => {
     const { cpf, dataNasc, tel } = req.body;
-    const bancoDeDados = require('../notificapag-db-mock/banco.json');
-
+    const bancoDeDados = require('./notificapag-db-mock/banco.json');
     console.log(`Tentativa de login recebida para o CPF: ${cpf}`);
 
     const clienteEncontrado = bancoDeDados.clientes.find(c => c.cpf === cpf);
@@ -32,7 +31,7 @@ app.post('/login', (req, res) => {
 
 app.get('/parcelas/:cpf', (req, res) => {
     const cpfRequisitado = req.params.cpf;
-    const bancoDeDados = require('../notificapag-db-mock/banco.json');
+    const bancoDeDados = require('./notificapag-db-mock/banco.json');
 
     const cliente = bancoDeDados.clientes.find(c => c.cpf === cpfRequisitado);
 

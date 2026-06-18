@@ -1,0 +1,3 @@
+[submodule "notificapag-db-mock"]
+	path = notificapag-db-mock
+	url = https://github.com/EuFellipeLima/notificapag-db-mock
