@@ -74,6 +74,6 @@ app.get('/parcelas/:cpf', (req, res) => {
     }
 });
 
-app.listen(3000, () => {
+app.listen(PORT, () => {
     console.log(`Servidor rodando liso na porta ${PORT}!`);
 });
